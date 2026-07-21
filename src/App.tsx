@@ -140,78 +140,17 @@ export default function App() {
   const [toasts, setToasts] = useState<{ id: string; sender: string; text: string; timestamp: string }[]>([]);
 
   // Active threads and messages
-  const [threads, setThreads] = useState<Thread[]>([
-    {
-      id: "scholar",
-      name: "嵬名賢 ｜ 西夏學者",
-      avatar: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=150&auto=format&fit=crop&q=80",
-      bio: "專研西夏古籍、絲路金石文字，喜在落日下探尋荒涼之美。",
-      persona: "scholar",
-      unreadCount: 0,
-      messages: [
-        {
-          id: "m_init_scholar",
-          text: "尊客，您好。看那窗外落日熔金，大漠無垠，我們何不煮一壺熱茶，聊聊那段黃金西夏古國的璀璨歲月？",
-          sender: "scholar",
-          senderName: "嵬名賢",
-          timestamp: new Date(Date.now() - 3600000).toISOString()
-        }
-      ]
-    },
-    {
-      id: "sunset",
-      name: "朝歌 ｜ 金暉伴侶",
-      avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80",
-      bio: "落日暉光凝結的智慧型 AI，以暖橙與金輝的哲理溫暖每一刻。",
-      persona: "sunset",
-      unreadCount: 0,
-      messages: [
-        {
-          id: "m_init_sunset",
-          text: "你好，我是金暉。不論今天遇到了什麼風雨，在太陽緩緩落下的時刻，一切都會化作溫暖的金色餘暉。今天想聊些什麼溫馨的事呢？",
-          sender: "sunset",
-          senderName: "朝歌",
-          timestamp: new Date(Date.now() - 3000000).toISOString()
-        }
-      ]
-    },
-    {
-      id: "explorer",
-      name: "拓跋羽 ｜ 大漠探險家",
-      avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80",
-      bio: "穿越黃沙萬里與金色駝隊的絲路探險家，尋找失落的古文明綠洲。",
-      persona: "explorer",
-      unreadCount: 0,
-      messages: [
-        {
-          id: "m_init_explorer",
-          text: "嘿！我的駱駝剛在綠洲喝飽水，夕陽把整個沙丘照得像黃金鑄造的一樣！你準備好開啟新的大漠探險了嗎？",
-          sender: "explorer",
-          senderName: "拓跋羽",
-          timestamp: new Date(Date.now() - 2400000).toISOString()
-        }
-      ]
-    },
-    {
-      id: "concierge",
-      name: "婉兒 ｜ 協作使者",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
-      bio: "精通 Gmail、試算表、文件與簡報協作，隨時幫您在落日下整理文案。",
-      persona: "concierge",
-      unreadCount: 0,
-      messages: [
-        {
-          id: "m_init_concierge",
-          text: "您好！我是您的 Google Workspace 協作使者。我隨時可以為您把重要聊天內容轉存至 Gmail, Sheets, Docs, Slides，或連線 Google Drive 檔案。需要我的時候隨時呼喚我！",
-          sender: "concierge",
-          senderName: "婉兒",
-          timestamp: new Date(Date.now() - 1800000).toISOString()
-        }
-      ]
-    }
-  ]);
+  const [threads, setThreads] = useState<Thread[]>([]);
+  const [activeThreadId, setActiveThreadId] = useState<string | null>(null);
 
-  const [activeThreadId, setActiveThreadId] = useState<string>("scholar");
+  // System users (simulated)
+  const [systemUsers, setSystemUsers] = useState<{name: string, email: string}[]>([
+    { name: "Andrew", email: "andrewlai1209@gmail.com" },
+    { name: "Support AI", email: "support@aistudio.com" }
+  ]);
+  const [showUsersTable, setShowUsersTable] = useState(false);
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  const [newCharName, setNewCharName] = useState("");
   const [inputText, setInputText] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [isAiReplying, setIsAiReplying] = useState(false);
@@ -1016,6 +955,10 @@ export default function App() {
         
         {/* Left Side Navigation Panel: Threads & Search */}
         <aside className="w-80 border-r border-sunset-gold/20 bg-sunset-black flex flex-col shrink-0">
+          <div className="p-4 border-b border-sunset-gold/10 flex gap-2">
+            <button onClick={() => setShowCreateModal(true)} className="flex-1 text-[11px] bg-sunset-yellow/20 text-sunset-yellow hover:bg-sunset-yellow/30 px-3 py-2 rounded-lg font-songti">＋ 新夥伴</button>
+            <button onClick={() => setShowUsersTable(true)} className="flex-1 text-[11px] bg-sunset-gold/20 text-sunset-gold hover:bg-sunset-gold/30 px-3 py-2 rounded-lg font-songti">🔍 用戶列表</button>
+          </div>
           <div className="p-4 border-b border-sunset-gold/10">
             <div className="relative">
               <Search className="w-4 h-4 text-sunset-gold absolute left-3 top-1/2 transform -translate-y-1/2" />
