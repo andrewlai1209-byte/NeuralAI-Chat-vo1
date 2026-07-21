@@ -322,7 +322,8 @@ export default function App() {
     const currentText = inputText;
     setInputText("");
 
-    const activeThread = threads.find((t) => t.id === activeThreadId)!;
+    const activeThread = threads.find((t) => t.id === activeThreadId);
+    if (!activeThread) return;
     const userMsgId = "msg_user_" + Math.random().toString(36).substr(2, 9);
     const userMessageObj: Message = {
       id: userMsgId,
@@ -553,8 +554,8 @@ export default function App() {
   // Export full thread history to Google Sheet
   const handleExportFullThreadToSheet = async () => {
     if (!token) return;
-    const activeThread = threads.find((t) => t.id === activeThreadId)!;
-    if (activeThread.messages.length === 0) return;
+    const activeThread = threads.find((t) => t.id === activeThreadId);
+    if (!activeThread || activeThread.messages.length === 0) return;
 
     if (!window.confirm(`確認將「${activeThread.name}」的所有對話紀錄（共 ${activeThread.messages.length} 筆）匯出成 Google Sheet 試算表？`)) return;
 
@@ -582,8 +583,8 @@ export default function App() {
   // Export full thread history to Google Doc
   const handleExportFullThreadToDoc = async () => {
     if (!token) return;
-    const activeThread = threads.find((t) => t.id === activeThreadId)!;
-    if (activeThread.messages.length === 0) return;
+    const activeThread = threads.find((t) => t.id === activeThreadId);
+    if (!activeThread || activeThread.messages.length === 0) return;
 
     if (!window.confirm(`確認將「${activeThread.name}」的所有對話紀錄（共 ${activeThread.messages.length} 筆）編譯成 Google Doc 文件？`)) return;
 
@@ -656,7 +657,8 @@ export default function App() {
       await loadDriveFiles(); // refresh list
       
       // Automatically share it into the chat
-      const activeThread = threads.find((t) => t.id === activeThreadId)!;
+      const activeThread = threads.find((t) => t.id === activeThreadId);
+      if (!activeThread) return;
       const shareMsgId = "msg_drive_share_" + Math.random().toString(36).substr(2, 9);
       const shareText = `【雲端檔案共享】我已上傳並共享了 Google Drive 檔案：『${result.name}』。您可以點擊下方連結直接查看此協作檔案。`;
       const shareMessageObj: Message = {
@@ -707,7 +709,7 @@ export default function App() {
       t.bio.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const activeThread = threads.find((t) => t.id === activeThreadId)!;
+  const activeThread = threads.find((t) => t.id === activeThreadId);
 
   // Render Login Component (Sunrise Crest/Aesthetic)
   if (needsAuth) {
@@ -1033,7 +1035,8 @@ export default function App() {
         <main className="flex-1 bg-sunset-white flex flex-col overflow-hidden relative">
           
           {/* Thread header */}
-          <div className="bg-sunset-cream border-b border-sunset-gold/20 px-6 py-4 flex items-center justify-between shrink-0">
+          {activeThread ? (
+            <div className="bg-sunset-cream border-b border-sunset-gold/20 px-6 py-4 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3">
               <img
                 src={activeThread.avatar}
@@ -1072,10 +1075,15 @@ export default function App() {
               </button>
             </div>
           </div>
+          ) : (
+            <div className="bg-sunset-cream border-b border-sunset-gold/20 px-6 py-4 flex items-center justify-center shrink-0 h-[88px]">
+              <p className="text-sm text-sunset-gold/60 font-songti italic">請選擇一位旅伴開始對話</p>
+            </div>
+          )}
 
           {/* Active dialogue scroll stage */}
           <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-[radial-gradient(#F59E0B08_1px,transparent_1px)] [background-size:16px_16px]">
-            {activeThread.messages.map((msg) => {
+            {activeThread && activeThread.messages.map((msg) => {
               const isUser = msg.sender === "user";
               return (
                 <div
@@ -1525,7 +1533,8 @@ export default function App() {
                             {/* Insert reference into chat */}
                             <button
                               onClick={() => {
-                                const activeThread = threads.find((t) => t.id === activeThreadId)!;
+                                const activeThread = threads.find((t) => t.id === activeThreadId);
+                                if (!activeThread) return;
                                 const shareMsgId = "msg_drive_share_" + Math.random().toString(36).substr(2, 9);
                                 const shareMessageObj: Message = {
                                   id: shareMsgId,
