@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Set Times New Roman and Songti (Serif style) as the main fonts */
+  --font-sans: "Times New Roman", "Times", "Georgia", "Songti TC", "Songti SC", "SimSun", serif;
+  --font-serif: "Times New Roman", "Times", "Georgia", "Songti TC", "Songti SC", "SimSun", serif;
+  --font-display: "Cinzel", "Times New Roman", serif;
+
+  /* Custom Sunset Golden Theme Palette */
+  --color-sunset-red: #991B1B;     /* 深紅 / 晚霞紅 */
+  --color-sunset-crimson: #DC2626; /* 鮮紅 / 落日 */
+  --color-sunset-orange: #EA580C;  /* 橘色 / 霞光 */
+  --color-sunset-yellow: #FBBF24;  /* 黃色 / 暉光 */
+  --color-sunset-gold: #D97706;    /* 黃金 / 華麗 */
+  --color-sunset-amber: #F59E0B;   /* 琥珀 */
+  --color-sunset-white: #FDFBF7;   /* 絲綢白 / 象牙 */
+  --color-sunset-cream: #FFFDF9;   /* 暖白 */
+  --color-sunset-black: #0E0E10;   /* 玄黑 */
+  --color-sunset-charcoal: #1E1B18; /* 焦炭 / 古壁 */
+}
+
+/* Base style resets and scrollbars */
+html, body {
+  background-color: var(--color-sunset-black);
+  color: var(--color-sunset-charcoal);
+  font-family: var(--font-sans);
+}
+
+/* Custom golden gradient animations */
+@keyframes sun-glow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.4), 0 0 20px rgba(234, 88, 12, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.8), 0 0 30px rgba(234, 88, 12, 0.5), 0 0 40px rgba(153, 27, 27, 0.3);
+  }
+}
+
+.gold-glow {
+  animation: sun-glow 4s infinite ease-in-out;
+}
+
+/* Custom scrollbar for an elegant look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-sunset-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-sunset-gold);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-sunset-crimson);
+}
+
+/* Golden border button shine */
+.gold-border {
+  border: 1px solid transparent;
+  background-image: linear-gradient(var(--color-sunset-black), var(--color-sunset-black)), 
+                    linear-gradient(to right, var(--color-sunset-gold), var(--color-sunset-orange), var(--color-sunset-red));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.gold-border-gold {
+  border: 1px solid transparent;
+  background-image: linear-gradient(rgba(30,27,24,0.95), rgba(30,27,24,0.95)), 
+                    linear-gradient(to right, var(--color-sunset-yellow), var(--color-sunset-amber));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* Songti and Serif styling helpers */
+.font-songti {
+  font-family: "Songti TC", "Songti SC", "SimSun", serif;
+}
+
+.font-roman {
+  font-family: "Times New Roman", serif;
+}

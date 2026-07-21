@@ -1,0 +1,6 @@
+{
+  "name": "NeuralAI Chat",
+  "description": "A sophisticated full-stack chat application supporting multiple languages (Traditional Chinese, Simplified Chinese, English, Turkish, Japanese, Korean, Russian, French, Spanish) powered by OpenRouter (nvidia/nemotron-3-ultra-550b-a55b:free) and seamless Google Workspace integrations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
